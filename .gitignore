@@ -1,0 +1,3 @@
+java-api/out/
+*.class
+go/server.exe

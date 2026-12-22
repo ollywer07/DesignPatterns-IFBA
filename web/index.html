@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Design Patterns IFBA — Java e Go</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topo">
+    <p class="selo">IFBA · Padrões de Projeto</p>
+    <h1>Os mesmos exemplos, em Java e em Go.</h1>
+    <p class="lead">
+      Decorator, Abstract Factory e Singleton. A página manda o mesmo pedido para a API Java
+      (<code>localhost:8080</code>) e para a API Go (<code>localhost:8081</code>).
+    </p>
+    <div class="status" aria-live="polite">
+      <span id="status-java">Java :8080</span>
+      <span id="status-go">Go :8081</span>
+    </div>
+  </header>
+
+  <section class="barra">
+    <fieldset>
+      <legend>Qual API chamar</legend>
+      <label><input type="radio" name="runtime" value="java" checked> Java</label>
+      <label><input type="radio" name="runtime" value="go"> Go</label>
+      <label class="comparar"><input type="checkbox" id="comparar"> Comparar as duas</label>
+    </fieldset>
+  </section>
+
+  <main>
+    <article class="cartao" id="cartao-decorator">
+      <p class="etiqueta">01 · Decorator</p>
+      <h2>Pizza com presunto</h2>
+      <p>
+        <code>PizzaSimples</code> prepara a massa. Cada <code>PresuntoDecorator</code> embrulha
+        a pizza anterior e acrescenta uma linha. No Java, a API chama as classes de
+        <code>Decorator/src</code>.
+      </p>
+      <form id="form-decorator">
+        <label for="camadas">Camadas de presunto</label>
+        <input id="camadas" name="camadas" type="number" min="0" max="8" value="1">
+        <button type="submit">Preparar</button>
+      </form>
+      <div class="resultados" id="resultado-decorator"></div>
+    </article>
+
+    <article class="cartao">
+      <p class="etiqueta">02 · Abstract Factory</p>
+      <h2>Fábrica por linguagem</h2>
+      <p>
+        <code>JavaFactory</code> ou <code>CFactory</code> entrega o builder e o highlighter daquela
+        linguagem. Cada pedido cria objetos novos: os dois identificadores mudam.
+      </p>
+      <form id="form-factory">
+        <label for="linguagem">Linguagem</label>
+        <select id="linguagem" name="linguagem">
+          <option value="java">Java</option>
+          <option value="cpp">C++</option>
+        </select>
+        <label for="codigo">Código</label>
+        <textarea id="codigo" name="codigo" rows="10" spellcheck="false"></textarea>
+        <button type="submit">Criar duas fábricas</button>
+      </form>
+      <div class="resultados" id="resultado-factory"></div>
+    </article>
+
+    <article class="cartao">
+      <p class="etiqueta">03 · Singleton</p>
+      <h2>A mesma fábrica nas duas chamadas</h2>
+      <p>
+        O contrato é o do Abstract Factory, com <code>getInstance()</code>. A segunda chamada
+        devolve o mesmo objeto.
+      </p>
+      <form id="form-singleton">
+        <label for="linguagem-singleton">Linguagem</label>
+        <select id="linguagem-singleton" name="linguagem">
+          <option value="java">Java</option>
+          <option value="cpp">C++</option>
+        </select>
+        <label for="codigo-singleton">Código</label>
+        <textarea id="codigo-singleton" name="codigo" rows="10" spellcheck="false"></textarea>
+        <button type="submit">Chamar getInstance duas vezes</button>
+      </form>
+      <div class="resultados" id="resultado-singleton"></div>
+    </article>
+  </main>
+
+  <footer>
+    <h2>Subir as duas APIs</h2>
+    <p>Na raiz do projeto:</p>
+    <pre class="comando">.\iniciar.ps1</pre>
+    <p>A página abre em <code>http://localhost:8081</code>. O builder descreve o comando das classes originais (<code>javac</code> / <code>gcc</code>) e não o executa.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
